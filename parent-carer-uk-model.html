@@ -778,6 +778,61 @@
   .vs3 td.tw.hi{ background:#DCA782; color:var(--ink); }
   @media(max-width:600px){ .vs3 tbody th{ padding-right:0; } }
 </style>
+<style>
+  .fig .fig-sub{ margin:-6px 0 16px; font-size:14px; line-height:1.7; color:var(--grey); }
+  .load8 .ld-who{ display:flex; align-items:center; gap:14px; background:#F6EBE1; border-radius:12px; padding:12px 16px; margin:0 0 12px; }
+  .load8 .ld-who svg{ width:48px; height:48px; flex:none; }
+  .load8 .ld-who b{ font-size:16px; font-weight:900; color:var(--ink); line-height:1.6; }
+  .load8 .ld-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .load8 li{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 8px 12px; text-align:center; font-size:14px; font-weight:700; line-height:1.5; color:var(--ink); }
+  .load8 li svg{ display:block; width:44px; height:44px; margin:0 auto 8px; }
+  .load8 li.hi{ background:#F6EBE1; border-color:#E6D2C0; color:#8A5636; }
+  .entry .en-list{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .entry li{ display:grid; grid-template-columns:40px 1fr auto; align-items:center; column-gap:12px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .entry li svg{ width:40px; height:40px; grid-row:1 / span 2; }
+  .entry li b{ font-size:15px; font-weight:900; color:var(--ink); line-height:1.5; }
+  .entry li .en-d{ grid-column:2; font-size:13px; line-height:1.6; color:var(--grey); }
+  .entry .tag{ grid-column:3; grid-row:1 / span 2; font-size:13px; font-weight:900; padding:4px 10px; border-radius:999px; background:#E7ECF0; color:#4E6378; white-space:nowrap; }
+  .entry .tag.mom{ background:#F6EBE1; color:#8A5636; }
+  .entry li.gap{ background:transparent; border:2px dashed #8A5636; }
+  .entry li.gap b{ color:#8A5636; }
+  .entry .tag.none{ background:#8A5636; color:#fff; }
+  .roads .rd{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .roads .lane{ border-radius:14px; padding:16px 16px 4px; }
+  .roads .lane.uk{ background:#F6EBE1; } .roads .lane.tw{ background:#E7ECF0; }
+  .roads h5{ margin:0 0 12px; font-size:16px; font-weight:900; color:var(--ink); }
+  .roads ol{ list-style:none; margin:0; padding:0; counter-reset:st; }
+  .roads ol li{ position:relative; padding:0 0 16px 36px; font-size:14px; line-height:1.7; color:var(--ink); }
+  .roads ol li::before{ counter-increment:st; content:counter(st); position:absolute; left:0; top:0; width:24px; height:24px; border-radius:50%; background:#1C1917; color:#F8F2E6; font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .roads ol li:not(:last-child)::after{ content:""; position:absolute; left:11px; top:28px; bottom:4px; width:2px; background:rgba(28,25,23,.18); }
+  .roads ol li.hi{ font-weight:900; color:#8A5636; } .roads ol li.hi::before{ background:#8A5636; }
+  .homeclinic .hc{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .homeclinic .pn svg{ display:block; width:100%; height:auto; border-radius:14px; }
+  .homeclinic .pn h5{ margin:10px 0 2px; font-size:15px; font-weight:900; color:var(--ink); }
+  .homeclinic .pn p{ margin:0; font-size:14px; line-height:1.7; color:var(--ink-soft); }
+  .ask3 .aq{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .ask3 li{ background:#E9EEF0; border-radius:12px; padding:18px 14px 16px; text-align:center; }
+  .ask3 li svg{ display:block; width:44px; height:44px; margin:0 auto 10px; }
+  .ask3 li p{ margin:0; font-family:var(--hand); font-size:18px; line-height:1.6; color:var(--ink); }
+  .day3 .dy{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; position:relative; }
+  .day3 .dy::before{ content:""; position:absolute; left:17%; right:17%; top:27px; height:2px; background:var(--line); }
+  .day3 li{ position:relative; text-align:center; }
+  .day3 li svg{ display:block; width:56px; height:56px; margin:0 auto 6px; position:relative; z-index:1; }
+  .day3 h5{ margin:0 0 8px; font-size:14px; font-weight:900; color:#8A5636; }
+  .day3 .bub{ display:inline-block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px; font-family:var(--hand); font-size:17px; line-height:1.55; color:var(--ink); }
+  @media(max-width:600px){
+    .load8 .ld-grid{ grid-template-columns:1fr 1fr; }
+    .roads .rd, .homeclinic .hc{ grid-template-columns:1fr; }
+    .ask3 .aq{ grid-template-columns:1fr; }
+    .ask3 li{ display:grid; grid-template-columns:44px 1fr; column-gap:14px; align-items:center; text-align:left; padding:14px 16px; }
+    .ask3 li svg{ margin:0; }
+    .day3 .dy{ grid-template-columns:1fr; gap:0; }
+    .day3 .dy::before{ left:27px; right:auto; top:28px; bottom:28px; width:2px; height:auto; }
+    .day3 li{ display:grid; grid-template-columns:56px 1fr; column-gap:14px; text-align:left; padding:8px 0; }
+    .day3 li svg{ margin:0; grid-row:1 / span 2; }
+    .day3 h5{ margin:4px 0 6px; } .day3 .bub{ justify-self:start; }
+  }
+</style>
 <style>@media(min-width:1181px){ .mh-links{ overflow-x:auto; flex:1; min-width:0; padding-right:40px; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); } .mh-links::-webkit-scrollbar{ display:none; } }</style>
 
 </head>
@@ -876,6 +931,37 @@ new IntersectionObserver(function(e){var on=!e[0].isIntersecting;m.classList.tog
       </div>
 
       <p>英國的健康訪視員，有一部分工作，就是走進家裡。專業人員不是坐在診間，等家長把孩子帶來，而是到孩子最熟悉的地方，看他平常怎麼吃飯、怎麼玩、怎麼和家人相處。畢竟，孩子在診間的樣子，本來就不一定等於他在家裡、在學校、和朋友在一起的樣子。</p>
+      <figure class="fig homeclinic" aria-label="同一個孩子在家裡和在診間">
+        <p class="fig-ttl">同一個孩子，兩種樣子</p>
+        <div class="hc">
+          <div class="pn"><svg viewBox="0 0 280 190" role="img" aria-label="在家裡的孩子">
+<rect width="280" height="190" fill="#F6EBE1"/>
+<rect x="196" y="22" width="56" height="44" rx="3" fill="#FBF3E8"/><path d="M224 22 V66 M196 44 H252" stroke="#E6D2C0" stroke-width="3"/>
+<rect y="150" width="280" height="40" fill="#EAD9C6"/>
+<rect x="150" y="128" width="22" height="22" fill="#1C1917"/><rect x="174" y="128" width="22" height="22" fill="#C9B8A6"/><rect x="162" y="106" width="22" height="22" fill="#8A5636"/><rect x="168" y="84" width="16" height="16" fill="#1C1917"/>
+<circle cx="128" cy="120" r="9" fill="#1C1917"/><path d="M116 150 a12 14 0 0 1 24 0 Z" fill="#1C1917"/>
+<path d="M86 58 h52 a8 8 0 0 1 8 8 v16 a8 8 0 0 1 -8 8 h-22 l-10 9 v-9 h-20 a8 8 0 0 1 -8 -8 V66 a8 8 0 0 1 8 -8 Z" fill="#fff"/>
+<circle cx="99" cy="74" r="3.5" fill="#8A5636"/><circle cx="112" cy="74" r="3.5" fill="#8A5636"/><circle cx="125" cy="74" r="3.5" fill="#8A5636"/>
+<circle cx="56" cy="78" r="13" fill="#4E6378"/><path d="M36 150 V112 a20 20 0 0 1 40 0 V150 Z" fill="#4E6378"/>
+<path d="M72 118 L112 128" stroke="#4E6378" stroke-width="7" stroke-linecap="round"/>
+</svg><h5>在家裡</h5><p>拉著你去看積木，說個不停</p></div>
+          <div class="pn"><svg viewBox="0 0 280 190" role="img" aria-label="在診間的孩子">
+<rect width="280" height="190" fill="#E7ECF0"/>
+<path d="M120 0 V16" stroke="#9AA9B6" stroke-width="3"/><path d="M104 16 h32 l-6 10 h-20 Z" fill="#9AA9B6"/>
+<path d="M120 30 L70 140 H170 Z" fill="#FFFFFF" opacity=".55"/>
+<circle cx="236" cy="40" r="15" fill="#fff"/><path d="M236 31 V40 L242 44" stroke="#4E6378" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect y="160" width="280" height="30" fill="#D3DCE3"/>
+<rect x="176" y="104" width="96" height="10" rx="2" fill="#9AA9B6"/><rect x="186" y="114" width="6" height="46" fill="#9AA9B6"/><rect x="256" y="114" width="6" height="46" fill="#9AA9B6"/>
+<circle cx="230" cy="70" r="12" fill="#9AA9B6"/><path d="M212 104 a18 18 0 0 1 36 0 Z" fill="#9AA9B6"/>
+<rect x="44" y="126" width="74" height="8" rx="2" fill="#9AA9B6"/><rect x="50" y="134" width="6" height="26" fill="#9AA9B6"/><rect x="106" y="134" width="6" height="26" fill="#9AA9B6"/>
+<circle cx="70" cy="66" r="13" fill="#4E6378"/><path d="M50 128 V100 a20 20 0 0 1 40 0 V128 Z" fill="#4E6378"/>
+<circle cx="92" cy="98" r="8" fill="#1C1917"/><path d="M78 128 C78 108 106 108 106 120 V128 Z" fill="#1C1917"/>
+<path d="M86 108 C96 100 104 106 100 116" stroke="#4E6378" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg><h5>在診間</h5><p>燈很亮、椅子很冰，縮在你懷裡不說話</p></div>
+        </div>
+        <figcaption>示意圖，依本章的假設情境繪製。這也是英國讓訪視員走進家裡的原因之一。</figcaption>
+      </figure>
+
 
       <p>孩子兩歲多那次見面前，家長還會先填一份問卷，寫下孩子平常怎麼說話、怎麼和人互動、會不會自己做一些生活小事，再和訪視員一起看<sup class="fn"><a href="#n1">1</a></sup>。家長每天看見的孩子，在這裡被當成重要的資料，而不是「媽媽想太多」。</p>
 
@@ -893,6 +979,24 @@ new IntersectionObserver(function(e){var on=!e[0].isIntersecting;m.classList.tog
       <p>在英國，答案是：不用等。幼兒園和學校可以看孩子實際卡在哪裡，就先提供協助，這叫做「特殊教育需求支持」，不需要先拿到醫療診斷<sup class="fn"><a href="#n3">3</a></sup>。</p>
 
       <p>打個比方，就像孩子跌倒了，我們會先扶他起來、幫他擦藥，而不是等 X 光報告出來，才決定要不要幫忙。</p>
+      <figure class="fig roads" aria-label="孩子卡住之後的兩條路">
+        <p class="fig-ttl">孩子卡住了，接下來會怎麼走？</p>
+        <div class="rd">
+          <div class="lane uk"><h5>英國（英格蘭）</h5><ol>
+            <li>老師或家長發現，孩子在學校卡住了</li>
+            <li class="hi">學校看孩子實際的需要，先開始幫忙</li>
+            <li>有需要時再轉介評估，幫忙不用停下來等</li>
+          </ol></div>
+          <div class="lane tw"><h5>台灣</h5><ol>
+            <li>老師或家長發現，孩子在學校卡住了</li>
+            <li>轉介鑑定或到醫院評估，開始排隊</li>
+            <li class="hi">等待的這段時間，多半靠家長自己找資源</li>
+            <li>鑑定通過後，特教資源比較容易進來</li>
+          </ol></div>
+        </div>
+        <figcaption>簡化示意。資料來源：英國政府〈SEN support〉說明；《特殊教育法》。台灣部分是截稿前的查證結果：還沒查到全國一致、鑑定前就能先支持的方案，各縣市與各校做法可能不同。</figcaption>
+      </figure>
+
 
       <p>台灣呢？截稿前，特派員還沒查到全國一致、在鑑定前就能先提供支持的方案<sup class="fn"><a href="#n4">4</a></sup>，目前多半是民間單位在協助家長。</p>
 
@@ -910,12 +1014,29 @@ new IntersectionObserver(function(e){var on=!e[0].isIntersecting;m.classList.tog
       </div>
 
       <p>在英格蘭，像你這樣的家長，可以請地方政府來做一次「照顧者需求評估」。這次評估的對象不是孩子，而是你：你睡得夠不夠？還有沒有辦法工作？累的時候，有沒有人可以替手？</p>
+      <figure class="fig ask3" aria-label="照顧者需求評估會關心的事">
+        <p class="fig-ttl">這次評估，問的是你</p>
+        <ul class="aq">
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4F6B78"/><path d="M33 15 a14 14 0 1 0 9 22 a11 11 0 0 1 -9 -22 Z" fill="#F8F2E6"/></svg><p>你最近睡得夠不夠？</p></li>
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4F6B78"/><rect x="13" y="21" width="30" height="20" rx="3" fill="#F8F2E6"/><path d="M22 21 v-4 h12 v4" fill="none" stroke="#F8F2E6" stroke-width="3"/><rect x="13" y="29" width="30" height="3" fill="#4F6B78"/></svg><p>你還有沒有辦法工作？</p></li>
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4F6B78"/><circle cx="21" cy="22" r="5" fill="#F8F2E6"/><path d="M13 40 a8 8 0 0 1 16 0 Z" fill="#F8F2E6"/><circle cx="35" cy="22" r="5" fill="#F8F2E6"/><path d="M27 40 a8 8 0 0 1 16 0 Z" fill="#F8F2E6"/><rect x="22" y="31" width="12" height="3.5" rx="1.7" fill="#8A5636"/></svg><p>累的時候，有沒有人替手？</p></li>
+        </ul>
+        <figcaption>示意：評估會看家長本身過得好不好，包括身心、工作和休息。圖中題目是本文舉例，實際問法由各地政府決定。資料來源：《Children Act 1989》第 17ZD 條。</figcaption>
+      </figure>
+
 
       <p>只要家長看起來需要幫忙，或是家長自己開口，地方政府就必須來談，而且要把家長本身過得好不好，一起放進考量。這不是好心，是寫在英國法律裡的義務<sup class="fn"><a href="#n5">5</a></sup>。</p>
 
       <p>談完之後，家長可能會被連結到「短期休息」：有人暫時接手照顧孩子，讓家長喘一口氣，很像台灣的喘息服務<sup class="fn"><a href="#n6">6</a></sup>。英國各地也有家庭中心，提供家長課程和產前產後的心理支持<sup class="fn"><a href="#n7">7</a></sup>；還有一群由家長自己組成、政府補助的「家長照顧者論壇」，讓家長的聲音可以直接走進地方政府的規劃會議<sup class="fn"><a href="#n8">8</a></sup>。</p>
 
       <p>我們特別在意這些制度，因為照顧神經多樣性的孩子，往往不只是多花一點時間陪伴。還有療育、心理諮商、交通、課外活動、和學校溝通、學怎麼當這個孩子的家長，以及日復一日、看不見的情緒消耗。有時候為了配合孩子，一個家庭必須犧牲其中一位家長的工作時間，整個家的經濟也跟著改變。</p>
+      <figure class="fig load8" aria-label="家長肩上的照顧清單">
+        <p class="fig-ttl">照顧一個需要更多支持的孩子，家長還扛著這些</p>
+        <div class="ld-who"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><circle cx="28" cy="20" r="7" fill="#F8F2E6"/><path d="M17 42 a11 11 0 0 1 22 0 Z" fill="#F8F2E6"/></svg><b>一位家長，每天要顧到的事</b></div>
+        <ul class="ld-grid"><li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><rect x="15" y="30" width="12" height="12" fill="#F8F2E6"/><rect x="29" y="30" width="12" height="12" fill="#F8F2E6"/><rect x="22" y="16" width="12" height="12" fill="#8A5636"/></svg>療育</li><li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><path d="M14 18 h28 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 H26 l-7 6 v-6 h-5 a4 4 0 0 1 -4 -4 V22 a4 4 0 0 1 4 -4 Z" fill="#F8F2E6"/><path d="M28 35 l-6 -6 a3.5 3.5 0 0 1 6 -4 a3.5 3.5 0 0 1 6 4 Z" fill="#8A5636"/></svg>心理諮商</li><li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><path d="M12 34 l4 -10 a3 3 0 0 1 3 -2 h18 a3 3 0 0 1 3 2 l4 10 v6 H12 Z" fill="#F8F2E6"/><rect x="19" y="25" width="18" height="7" rx="1" fill="#1C1917"/><circle cx="19" cy="40" r="4" fill="#8A5636"/><circle cx="37" cy="40" r="4" fill="#8A5636"/></svg>交通接送</li><li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><circle cx="28" cy="28" r="13" fill="#F8F2E6"/><path d="M15 28 h26 M28 15 v26" stroke="#1C1917" stroke-width="2.4"/><path d="M19 19 a13 13 0 0 1 0 18 M37 19 a13 13 0 0 0 0 18" fill="none" stroke="#8A5636" stroke-width="2.4"/></svg>課外活動</li><li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><rect x="16" y="13" width="24" height="30" rx="2" fill="#F8F2E6"/><rect x="16" y="13" width="5" height="30" fill="#8A5636"/><rect x="25" y="20" width="11" height="2.5" fill="#1C1917"/><rect x="25" y="26" width="11" height="2.5" fill="#1C1917"/><rect x="25" y="32" width="7" height="2.5" fill="#1C1917"/></svg>和學校溝通</li><li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><path d="M28 19 C22 15 16 15 11 17 V40 C16 38 22 38 28 42 Z" fill="#F8F2E6"/><path d="M28 19 C34 15 40 15 45 17 V40 C40 38 34 38 28 42 Z" fill="#F8F2E6"/><path d="M28 19 V42" stroke="#8A5636" stroke-width="2.4"/></svg>學怎麼當家長</li><li class="hi"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#8A5636"/><rect x="12" y="20" width="28" height="16" rx="3" fill="#F8F2E6"/><rect x="40" y="25" width="4" height="6" rx="1" fill="#F8F2E6"/><rect x="15" y="23" width="6" height="10" rx="1" fill="#1C1917"/></svg>看不見的情緒消耗</li><li class="hi"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#8A5636"/><circle cx="28" cy="28" r="14" fill="#F8F2E6"/><path d="M28 19 V28 L34 32" fill="none" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round"/></svg>少掉的工作時間</li></ul>
+        <figcaption>依本章內文整理，不是統計數字。深色兩格，是最容易被忽略的成本。</figcaption>
+      </figure>
+
 
       <p>回到台灣，這些成本有一部分，可以請政府分擔。</p>
 
@@ -987,6 +1108,18 @@ new IntersectionObserver(function(e){var on=!e[0].isIntersecting;m.classList.tog
       <p>其實，台灣手上已經有不少起點：媽媽產後有兩次健康照護，包含產後憂鬱篩檢<sup class="fn"><a href="#n24">24</a></sup>；孩子有兒童預防保健和發展篩檢<sup class="fn"><a href="#n2">2</a></sup>；早療有通報轉介和個案管理<sup class="fn"><a href="#n9">9</a></sup>；身心障礙孩子的家庭照顧者，也可以申請臨時照顧、參加支持團體<sup class="fn"><a href="#n25">25</a></sup>。</p>
 
       <p>差別在於，這些服務的入口，多半在孩子身上，或在一張身障證明上。特派員還沒查到台灣有一套全國性的評估，是專門問家長：「你還好嗎？」我們能不能從現有的兒童醫療、早療和教育資源出發，把家長也接進來？</p>
+      <figure class="fig entry" aria-label="台灣已有的支持入口">
+        <p class="fig-ttl">台灣已有的起點，入口多半在孩子身上</p>
+        <ul class="en-list">
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#8A5636"/><circle cx="28" cy="19" r="7" fill="#F8F2E6"/><path d="M17 42 a11 11 0 0 1 22 0 Z" fill="#F8F2E6"/></svg><b>產後健康照護</b><span class="en-d">產後兩次，包含產後憂鬱篩檢</span><span class="tag mom">媽媽，限產後</span></li>
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4E6378"/><circle cx="28" cy="21" r="6" fill="#F8F2E6"/><path d="M19 40 a9 9 0 0 1 18 0 Z" fill="#F8F2E6"/></svg><b>兒童預防保健</b><span class="en-d">定期健康檢查，包含發展篩檢</span><span class="tag">孩子</span></li>
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4E6378"/><circle cx="28" cy="21" r="6" fill="#F8F2E6"/><path d="M19 40 a9 9 0 0 1 18 0 Z" fill="#F8F2E6"/></svg><b>早療通報轉介</b><span class="en-d">發現發展疑慮後通報，有個案管理</span><span class="tag">孩子</span></li>
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4E6378"/><rect x="13" y="17" width="30" height="22" rx="3" fill="#F8F2E6"/><circle cx="21" cy="27" r="4" fill="#4E6378"/><rect x="28" y="24" width="11" height="2.5" fill="#4E6378"/><rect x="28" y="30" width="8" height="2.5" fill="#4E6378"/></svg><b>家庭照顧者服務</b><span class="en-d">臨時照顧、支持團體</span><span class="tag">身障證明</span></li>
+          <li class="gap"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#8A5636"/><path d="M22 22 a6 6 0 1 1 9 5 c-2 1.2 -3 2.2 -3 4.5 V33" fill="none" stroke="#F8F2E6" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="39" r="2" fill="#F8F2E6"/></svg><b>專門問家長「你還好嗎？」的全國評估</b><span class="en-d">像英國的照顧者需求評估</span><span class="tag none">還沒查到</span></li>
+        </ul>
+        <figcaption>右邊標籤是「從誰身上開始」。資料來源：衛福部兒童預防保健、早期療育、產後健康照護說明；《身心障礙者家庭照顧者服務辦法》。「還沒查到」是截稿前的查證結果。</figcaption>
+      </figure>
+
 
       <!-- 06 -->
       <h2 class="sec"><span class="no">06</span>從照顧孩子，走向照顧整個家庭</h2>
@@ -994,6 +1127,17 @@ new IntersectionObserver(function(e){var on=!e[0].isIntersecting;m.classList.tog
       <div class="scene" data-label="假設情境">
         <p>假設十年後，台灣有一位媽媽去產檢，醫生看完超音波，轉過頭來問她：「那你最近好嗎？」幾年後，孩子在幼兒園卡住了，老師說的不是「先去看醫生」，而是「我們先一起試試看」。某個快撐不住的晚上，她打了一通電話，電話那頭的人說：「我們來幫你安排。」</p>
       </div>
+
+      <figure class="fig day3" aria-label="我們想像的那一天">
+        <p class="fig-ttl">我們想像的那一天</p>
+        <ol class="dy">
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><circle cx="25" cy="20" r="7" fill="#F8F2E6"/><path d="M14 42 a11 11 0 0 1 22 0 Z" fill="#F8F2E6"/><path d="M40 25 l-5 -5 a3 3 0 0 1 5 -3.5 a3 3 0 0 1 5 3.5 Z" fill="#8A5636"/></svg><h5>產檢的時候</h5><span class="bub">「那你最近好嗎？」</span></li>
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><path d="M14 27 L28 16 L42 27 V42 H14 Z" fill="#F8F2E6"/><rect x="24" y="31" width="8" height="11" fill="#8A5636"/><path d="M28 16 V9 l7 2.5 -7 2.5" fill="#8A5636"/></svg><h5>在幼兒園</h5><span class="bub">「我們先一起試試看。」</span></li>
+          <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1C1917"/><rect x="20" y="13" width="16" height="30" rx="3" fill="#F8F2E6"/><rect x="23" y="17" width="10" height="18" fill="#8A5636"/><path d="M41 12 a7 7 0 1 0 5 11 a5.5 5.5 0 0 1 -5 -11 Z" fill="#F8F2E6"/></svg><h5>快撐不住的晚上</h5><span class="bub">「我們來幫你安排。」</span></li>
+        </ol>
+        <figcaption>示意圖，依本章的假設情境繪製，是我們對未來的期待，不是現況。</figcaption>
+      </figure>
+
 
       <p>我們期待的神經多樣性友善社會，不只是讓孩子接受適合自己的教育與療育。我們也希望：</p>
       <ul class="checklist">
