@@ -797,6 +797,7 @@
   .entry li.gap{ background:transparent; border:2px dashed #8A5636; }
   .entry li.gap b{ color:#8A5636; }
   .entry .tag.none{ background:#8A5636; color:#fff; }
+  .entry li.gap .tag{ grid-column:2 / span 2; grid-row:auto; justify-self:start; margin-top:8px; white-space:normal; }
   .roads .rd{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .roads .lane{ border-radius:14px; padding:16px 16px 4px; }
   .roads .lane.uk{ background:#F6EBE1; } .roads .lane.tw{ background:#E7ECF0; }
@@ -806,7 +807,7 @@
   .roads ol li::before{ counter-increment:st; content:counter(st); position:absolute; left:0; top:0; width:24px; height:24px; border-radius:50%; background:#1C1917; color:#F8F2E6; font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center; }
   .roads ol li:not(:last-child)::after{ content:""; position:absolute; left:11px; top:28px; bottom:4px; width:2px; background:rgba(28,25,23,.18); }
   .roads ol li.hi{ font-weight:900; color:#8A5636; } .roads ol li.hi::before{ background:#8A5636; }
-  .homeclinic .hc{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .homeclinic .hc{ display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:480px; }
   .homeclinic .pn svg{ display:block; width:100%; height:auto; border-radius:14px; }
   .homeclinic .pn h5{ margin:10px 0 2px; font-size:15px; font-weight:900; color:var(--ink); }
   .homeclinic .pn p{ margin:0; font-size:14px; line-height:1.7; color:var(--ink-soft); }
@@ -822,7 +823,8 @@
   .day3 .bub{ display:inline-block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px; font-family:var(--hand); font-size:16px; line-height:1.55; color:var(--ink); }
   @media(max-width:600px){
     .load8 .ld-grid{ grid-template-columns:1fr 1fr; }
-    .roads .rd, .homeclinic .hc{ grid-template-columns:1fr; }
+    .roads .rd{ grid-template-columns:1fr; }
+    .homeclinic .pn h5{ font-size:14px; } .homeclinic .pn p{ font-size:13px; line-height:1.6; }
     .ask3 .aq{ grid-template-columns:1fr; }
     .ask3 li{ display:grid; grid-template-columns:44px 1fr; column-gap:14px; align-items:center; text-align:left; padding:14px 16px; }
     .ask3 li svg{ margin:0; }
@@ -1115,9 +1117,9 @@ new IntersectionObserver(function(e){var on=!e[0].isIntersecting;m.classList.tog
           <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4E6378"/><circle cx="28" cy="21" r="6" fill="#F8F2E6"/><path d="M19 40 a9 9 0 0 1 18 0 Z" fill="#F8F2E6"/></svg><b>兒童預防保健</b><span class="en-d">定期健康檢查，包含發展篩檢</span><span class="tag">孩子</span></li>
           <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4E6378"/><circle cx="28" cy="21" r="6" fill="#F8F2E6"/><path d="M19 40 a9 9 0 0 1 18 0 Z" fill="#F8F2E6"/></svg><b>早療通報轉介</b><span class="en-d">發現發展疑慮後通報，有個案管理</span><span class="tag">孩子</span></li>
           <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#4E6378"/><rect x="13" y="17" width="30" height="22" rx="3" fill="#F8F2E6"/><circle cx="21" cy="27" r="4" fill="#4E6378"/><rect x="28" y="24" width="11" height="2.5" fill="#4E6378"/><rect x="28" y="30" width="8" height="2.5" fill="#4E6378"/></svg><b>家庭照顧者服務</b><span class="en-d">臨時照顧、支持團體</span><span class="tag">身障證明</span></li>
-          <li class="gap"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#8A5636"/><path d="M22 22 a6 6 0 1 1 9 5 c-2 1.2 -3 2.2 -3 4.5 V33" fill="none" stroke="#F8F2E6" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="39" r="2" fill="#F8F2E6"/></svg><b>專門問家長「你還好嗎？」的全國評估</b><span class="en-d">像英國的照顧者需求評估</span><span class="tag none">還沒查到</span></li>
+          <li class="gap"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#8A5636"/><path d="M22 22 a6 6 0 1 1 9 5 c-2 1.2 -3 2.2 -3 4.5 V33" fill="none" stroke="#F8F2E6" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="39" r="2" fill="#F8F2E6"/></svg><b>專門問家長「你還好嗎？」的全國評估</b><span class="en-d">像英國的照顧者需求評估</span><span class="tag none">沒有全國一致的系統性服務</span></li>
         </ul>
-        <figcaption>右邊標籤是「從誰身上開始」。資料來源：衛福部兒童預防保健、早期療育、產後健康照護說明；《身心障礙者家庭照顧者服務辦法》。「還沒查到」是截稿前的查證結果。</figcaption>
+        <figcaption>右邊標籤是「從誰身上開始」。資料來源：衛福部兒童預防保健、早期療育、產後健康照護說明；《身心障礙者家庭照顧者服務辦法》。「沒有全國一致的系統性服務」是截稿前的查證結果。</figcaption>
       </figure>
 
 
